@@ -115,6 +115,35 @@
     background: #fef2f2;
 }
 
+.dash-delete-account-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--red);
+    background: transparent;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.dash-delete-account-btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+.dash-delete-account-btn:hover {
+    border-color: var(--red);
+    background: #fef2f2;
+}
+
+.dash-delete-account-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
 /* ---------- Main layout ---------- */
 .dash-main {
     max-width: 1200px;
@@ -575,6 +604,14 @@
     }
 
     .dash-logout-btn {
+        padding: 9px;
+    }
+
+    .dash-delete-account-btn span {
+        display: none;
+    }
+
+    .dash-delete-account-btn {
         padding: 9px;
     }
 

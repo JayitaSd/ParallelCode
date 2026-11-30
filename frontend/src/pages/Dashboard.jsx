@@ -99,6 +99,7 @@ export default function Dashboard() {
   const [addingMember, setAddingMember] = useState(false);
 
   const [deletingId, setDeletingId] = useState(null);
+  const [deletingAccount, setDeletingAccount] = useState(false);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -126,6 +127,35 @@ export default function Dashboard() {
   const handleLogout = () => {
     localStorage.removeItem("token");
     navigate("/login");
+  };
+
+  const handleDeleteAccount = async () => {
+    if (!window.confirm("Delete your account? This cannot be undone.")) return;
+    setDeletingAccount(true);
+    setPageError("");
+    try {
+      const res = await fetch(`${API_BASE}/auth/delete-account`, {
+        method: "DELETE",
+        headers: authHeaders(),
+      });
+      if (!res.ok) {
+        const responseText = await res.text();
+        let message = responseText;
+        try {
+          message = JSON.parse(responseText).message || responseText;
+        } catch {
+          // The backend may return a plain-text error.
+        }
+        throw new Error(message || "Failed to delete account.");
+      }
+      localStorage.removeItem("token");
+      localStorage.removeItem("username");
+      navigate("/login");
+    } catch (err) {
+      setPageError(err.message || "Failed to delete account.");
+    } finally {
+      setDeletingAccount(false);
+    }
   };
 
   /* ---- Create document ---- */
@@ -240,6 +270,15 @@ export default function Dashboard() {
                 <div className="dash-user-avatar">{initials(user?.username)}</div>
                 <span className="dash-user-name">{user?.username || "My account"}</span>
               </div>
+              <button
+                  className="dash-delete-account-btn"
+                  onClick={handleDeleteAccount}
+                  disabled={deletingAccount}
+                  title="Delete account"
+              >
+                <TrashIcon />
+                <span>{deletingAccount ? "Deleting…" : "Delete account"}</span>
+              </button>
               <button className="dash-logout-btn" onClick={handleLogout}>
                 <LogoutIcon />
                 <span>Logout</span>

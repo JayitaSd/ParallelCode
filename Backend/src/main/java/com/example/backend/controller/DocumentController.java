@@ -3,6 +3,7 @@ package com.example.backend.controller;
 import com.example.backend.dto.document.DocRequest;
 import com.example.backend.dto.document.DocResponse;
 import com.example.backend.service.DocumentService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -13,6 +14,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/documents")
+@Tag(name = "Document Management", description = "Endpoints for managing documents")
 public class DocumentController {
     private final DocumentService documentService;
     @Autowired
